@@ -56,11 +56,9 @@ public class FormLogin extends javax.swing.JFrame {
         PanelContenedor.setBackground(new java.awt.Color(204, 0, 0));
 
         txtusuario.setBackground(new java.awt.Color(0, 204, 204));
-        txtusuario.setForeground(new java.awt.Color(255, 255, 255));
         txtusuario.addActionListener(this::txtusuarioActionPerformed);
 
         txtpassword.setBackground(new java.awt.Color(0, 204, 204));
-        txtpassword.setForeground(new java.awt.Color(255, 255, 255));
         txtpassword.addActionListener(this::txtpasswordActionPerformed);
 
         btnentrar.setBackground(new java.awt.Color(0, 204, 204));
