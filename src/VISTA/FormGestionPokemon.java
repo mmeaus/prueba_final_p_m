@@ -286,7 +286,7 @@ public class FormGestionPokemon extends javax.swing.JFrame {
                 return;
             } else if(nivel<0 || nivel>100){
                 JOptionPane.showMessageDialog(this, "Nivel no valido");
-            } else if(experiencia<0 || experiencia>5000){
+            } else if(experiencia<0 || experiencia>10000){
                 JOptionPane.showMessageDialog(this, "Experiencia no valido");
                 return;
             }

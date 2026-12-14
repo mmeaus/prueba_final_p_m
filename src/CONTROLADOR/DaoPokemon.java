@@ -81,6 +81,61 @@ public int contarPokemon(String rut) throws SQLException {
 
 
 
+
+public boolean aumentarExperienciaPokemon(int codigo) throws SQLException {
+    boolean centinela = false;
+
+    try {
+        this.con = new Conexion().obtenerConexion();
+
+        String query = "SELECT EXPERIENCIA, NIVEL FROM POKEMON WHERE CODIGO = ?";
+        CallableStatement cs = this.con.prepareCall(query);
+        cs.setInt(1, codigo);
+
+        ResultSet rs = cs.executeQuery();
+
+        if (rs.next()) {
+            int experiencia = rs.getInt("EXPERIENCIA");
+            int nivel = rs.getInt("NIVEL");
+
+            if (nivel >= 100) {
+                return false;
+            }
+
+            experiencia = (int) Math.round(experiencia * 1.25);
+
+            if (experiencia >= 10000) {
+                nivel++;
+                experiencia = experiencia - 10000;
+            }
+
+            String actualizar = "UPDATE POKEMON SET EXPERIENCIA = ?, NIVEL = ? WHERE CODIGO = ?";
+            CallableStatement cs2 = this.con.prepareCall(actualizar);
+
+            cs2.setInt(1, experiencia);
+            cs2.setInt(2, nivel);
+            cs2.setInt(3, codigo);
+
+            if (cs2.executeUpdate() > 0) {
+                centinela = true;
+            }
+        }
+
+    } catch (Exception e) {
+        System.out.println("Error al aumentar experiencia: " + e.getMessage());
+    } finally {
+        if (this.con != null) {
+            this.con.close();
+        }
+    }
+
+    return centinela;
+}
+
+
+
+
+
     // ELIMINAR
     public boolean eliminarPokemon(int codigo) throws SQLException {
         boolean centinela = false;

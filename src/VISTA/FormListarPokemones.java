@@ -11,6 +11,7 @@ import MODELO.Pokemon;
 import java.awt.Image;
 import java.util.ArrayList;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
 
@@ -36,11 +37,11 @@ public class FormListarPokemones extends javax.swing.JFrame {
         panelFondo.add(PanelContenedor);
         
         setContentPane(panelFondo);
-        cargarEntrenadores();
+        cargarPokemones();
         
     }
     
-     public void cargarEntrenadores(){
+     public void cargarPokemones(){
         try {
             DefaultTableModel modelo = new DefaultTableModel();
             modelo.addColumn("CODIGO");
@@ -82,6 +83,8 @@ public class FormListarPokemones extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblpokemon = new javax.swing.JTable();
         jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        btnxp = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -120,6 +123,15 @@ public class FormListarPokemones extends javax.swing.JFrame {
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setText("Lista de Pokemones");
 
+        jLabel9.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel9.setFont(new java.awt.Font("Bodoni MT Black", 1, 14)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel9.setText("Aumentar Experiencia");
+
+        btnxp.setFont(new java.awt.Font("Bodoni MT Black", 0, 18)); // NOI18N
+        btnxp.setText("Aumentar");
+        btnxp.addActionListener(this::btnxpActionPerformed);
+
         javax.swing.GroupLayout PanelContenedorLayout = new javax.swing.GroupLayout(PanelContenedor);
         PanelContenedor.setLayout(PanelContenedorLayout);
         PanelContenedorLayout.setHorizontalGroup(
@@ -130,17 +142,31 @@ public class FormListarPokemones extends javax.swing.JFrame {
                         .addGap(211, 211, 211)
                         .addComponent(jLabel8))
                     .addGroup(PanelContenedorLayout.createSequentialGroup()
-                        .addGap(171, 171, 171)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(229, Short.MAX_VALUE))
+                        .addGap(36, 36, 36)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(PanelContenedorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(PanelContenedorLayout.createSequentialGroup()
+                                .addGap(84, 84, 84)
+                                .addComponent(jLabel9))
+                            .addGroup(PanelContenedorLayout.createSequentialGroup()
+                                .addGap(102, 102, 102)
+                                .addComponent(btnxp)))))
+                .addContainerGap(113, Short.MAX_VALUE))
         );
         PanelContenedorLayout.setVerticalGroup(
             PanelContenedorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelContenedorLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel8)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(PanelContenedorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelContenedorLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelContenedorLayout.createSequentialGroup()
+                        .addGap(149, 149, 149)
+                        .addComponent(jLabel9)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnxp)))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
 
@@ -157,6 +183,34 @@ public class FormListarPokemones extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnxpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnxpActionPerformed
+         int fila = tblpokemon.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Seleccione un Pokemon");
+        return;
+    }
+
+    int codigo = Integer.parseInt(tblpokemon.getValueAt(fila, 0).toString());
+
+    try {
+        DaoPokemon dao = new DaoPokemon();
+
+        if (dao.aumentarExperienciaPokemon(codigo)) {
+            JOptionPane.showMessageDialog(this, "Experiencia aumentada correctamente");
+
+            // Actualizar la tabla
+            cargarPokemones();
+
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo aumentar la experiencia");
+        }
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+    }
+    }//GEN-LAST:event_btnxpActionPerformed
 
     /**
      * @param args the command line arguments
@@ -185,7 +239,9 @@ public class FormListarPokemones extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelContenedor;
+    private javax.swing.JButton btnxp;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblpokemon;
