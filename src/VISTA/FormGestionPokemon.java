@@ -88,6 +88,7 @@ public class FormGestionPokemon extends javax.swing.JFrame {
         spnivel = new javax.swing.JSpinner();
         spxp = new javax.swing.JSpinner();
         btnlimpiar = new javax.swing.JButton();
+        btnbuscar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Gestion de Pokemones");
@@ -152,6 +153,10 @@ public class FormGestionPokemon extends javax.swing.JFrame {
         btnlimpiar.setText("Limpiar");
         btnlimpiar.addActionListener(this::btnlimpiarActionPerformed);
 
+        btnbuscar.setFont(new java.awt.Font("Bodoni MT Black", 0, 12)); // NOI18N
+        btnbuscar.setText("Buscar");
+        btnbuscar.addActionListener(this::btnbuscarActionPerformed);
+
         javax.swing.GroupLayout PanelContenedorLayout = new javax.swing.GroupLayout(PanelContenedor);
         PanelContenedor.setLayout(PanelContenedorLayout);
         PanelContenedorLayout.setHorizontalGroup(
@@ -199,8 +204,10 @@ public class FormGestionPokemon extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btneditar)
                         .addGap(18, 18, 18)
-                        .addComponent(btnlimpiar)))
-                .addGap(113, 113, 113))
+                        .addComponent(btnlimpiar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnbuscar)))
+                .addGap(45, 45, 45))
         );
         PanelContenedorLayout.setVerticalGroup(
             PanelContenedorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -238,7 +245,8 @@ public class FormGestionPokemon extends javax.swing.JFrame {
                     .addComponent(btnregistrar)
                     .addComponent(btneliminar)
                     .addComponent(btneditar)
-                    .addComponent(btnlimpiar))
+                    .addComponent(btnlimpiar)
+                    .addComponent(btnbuscar))
                 .addGap(60, 60, 60))
         );
 
@@ -369,6 +377,29 @@ public class FormGestionPokemon extends javax.swing.JFrame {
         limpiar();
     }//GEN-LAST:event_btnlimpiarActionPerformed
 
+    private void btnbuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnbuscarActionPerformed
+      try {
+        int codigo = Integer.parseInt(txtcodigo.getText());
+
+        DaoPokemon dao = new DaoPokemon();
+        Pokemon p = dao.buscarPokemon(codigo);
+
+        if (p != null) {
+            txtnombre.setText(p.getNombre());
+            txttipo.setText(p.getTipo());
+            spnivel.setValue(p.getNivel());
+            spxp.setValue(p.getExperiencia());
+
+            JOptionPane.showMessageDialog(this, "Pokemon encontrado");
+        } else {
+            JOptionPane.showMessageDialog(this, "Pokemon no encontrado");
+        }
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Ingrese un codigo valido");
+    }
+    }//GEN-LAST:event_btnbuscarActionPerformed
+
     
     private void limpiar() {
     txtcodigo.setText("");
@@ -405,6 +436,7 @@ public class FormGestionPokemon extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelContenedor;
+    private javax.swing.JButton btnbuscar;
     private javax.swing.JButton btneditar;
     private javax.swing.JButton btneliminar;
     private javax.swing.JButton btnlimpiar;

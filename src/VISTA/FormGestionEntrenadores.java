@@ -70,6 +70,7 @@ public class FormGestionEntrenadores extends javax.swing.JFrame {
         btneditar = new javax.swing.JButton();
         spedad = new javax.swing.JSpinner();
         btnlimpiar = new javax.swing.JButton();
+        btnbuscar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Gestion de Entrenadores");
@@ -144,6 +145,10 @@ public class FormGestionEntrenadores extends javax.swing.JFrame {
         btnlimpiar.setText("Limpiar");
         btnlimpiar.addActionListener(this::btnlimpiarActionPerformed);
 
+        btnbuscar.setFont(new java.awt.Font("Bodoni MT Black", 0, 12)); // NOI18N
+        btnbuscar.setText("Buscar");
+        btnbuscar.addActionListener(this::btnbuscarActionPerformed);
+
         javax.swing.GroupLayout PanelContenedorLayout = new javax.swing.GroupLayout(PanelContenedor);
         PanelContenedor.setLayout(PanelContenedorLayout);
         PanelContenedorLayout.setHorizontalGroup(
@@ -191,8 +196,10 @@ public class FormGestionEntrenadores extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btneditar)
                         .addGap(18, 18, 18)
-                        .addComponent(btnlimpiar)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnlimpiar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnbuscar)))
+                .addContainerGap(111, Short.MAX_VALUE))
         );
         PanelContenedorLayout.setVerticalGroup(
             PanelContenedorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -231,7 +238,8 @@ public class FormGestionEntrenadores extends javax.swing.JFrame {
                     .addComponent(btnregistrar)
                     .addComponent(btneliminar)
                     .addComponent(btneditar)
-                    .addComponent(btnlimpiar))
+                    .addComponent(btnlimpiar)
+                    .addComponent(btnbuscar))
                 .addGap(19, 19, 19))
         );
 
@@ -371,6 +379,33 @@ public class FormGestionEntrenadores extends javax.swing.JFrame {
         limpiar();
     }//GEN-LAST:event_btnlimpiarActionPerformed
 
+    private void btnbuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnbuscarActionPerformed
+          try {
+        String rut = txtrut.getText();
+
+        DaoEntrenador dao = new DaoEntrenador();
+        Entrenador en = dao.buscarEntrenador(rut);
+
+        if (en != null) {
+            txtnombre.setText(en.getNombre());
+            txtapellido.setText(en.getApellido());
+            cboregion.setSelectedItem(en.getRegion());
+            spedad.setValue(en.getEdad());
+
+            if (en.getGenero() == 'M') {
+                rbmasculino.setSelected(true);
+            } else {
+                rbfemenino.setSelected(true);
+            }
+            JOptionPane.showMessageDialog(this, "Entrenador encontrado");
+        } else {
+            JOptionPane.showMessageDialog(this, "Entrenador no encontrado");
+        }
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Error al buscar entrenador");
+    }
+    }//GEN-LAST:event_btnbuscarActionPerformed
+
     private void limpiar() {
     txtrut.setText("");
     txtnombre.setText("");
@@ -409,6 +444,7 @@ public class FormGestionEntrenadores extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelContenedor;
+    private javax.swing.JButton btnbuscar;
     private javax.swing.JButton btneditar;
     private javax.swing.JButton btneliminar;
     private javax.swing.JButton btnlimpiar;
